@@ -169,3 +169,9 @@ body {
 
 /* label rombel di kartu wali kelas */
 .pilih .rombel { font-size: .95rem; color: var(--teks-pudar); font-weight: 700; margin-top: -4px; }
+
+/* banyak guru (pilih guru hebatmu): kartu lebih kecil supaya muat */
+.grid.guru.banyak { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
+.grid.guru.banyak .pilih { padding: 14px 8px; min-height: 0; }
+.grid.guru.banyak .avatar { width: 64px; height: 64px; font-size: 1.5rem; border-width: 4px; }
+.grid.guru.banyak .pilih span { font-size: 1rem; line-height: 1.2; }

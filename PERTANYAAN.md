@@ -9,7 +9,7 @@ Cukup sekitar **11 klik** per murid (kurang lebih 2 sampai 3 menit), supaya antr
 Salam dan tombol kelas 1 sampai 6 ada di layar pertama.
 
 ## 2. Siapa wali kelasmu?
-Muncul kartu wali kelas di level itu (2 sampai 4 guru, dengan nama rombelnya). Murid klik wali kelasnya sendiri.
+Muncul kartu wali kelas di level itu (kelas 1-5 ada 4 wali kelas, kelas 6 ada 2), dengan nama rombelnya, misalnya Kelas 4A Banat. Murid klik wali kelasnya sendiri.
 Kalau level itu hanya punya satu wali kelas, layar ini dilewati.
 
 ## 3. Cerita tentang wali kelasmu
@@ -25,7 +25,8 @@ Nama dan foto wali kelas tampil di atas setiap pernyataan. Ada 7 pernyataan, jaw
 7. Aku belajar adab yang baik dari (nama guru).
 
 ## 4. Terakhir! Pilih guru hebatmu!
-Kartu semua guru yang mengajar di level itu: para wali kelas, guru partner, guru Qur'an, dan guru mapel. Klik satu.
+Kartu semua guru yang mengajar di level itu (10 sampai 22 guru, diambil dari penugasan guru di CQlass). Klik satu.
+Kalau `favoritDari` di `config.js` diganti `"semua"`, yang muncul semua guru sekolah. Guru tahfizh belum masuk daftar.
 Di sini murid bebas memilih guru selain wali kelasnya.
 
 ## 5. Kenapa kamu suka guru itu?

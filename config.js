@@ -39,35 +39,129 @@ window.KUESIONER_CONFIG = {
   // Layar pertama: murid memilih kelas (tombolnya dari kunci "1" sampai "6" di bawah).
   // walas: wali kelas di level itu. Murid memilih wali kelasnya sendiri, lalu menjawab 7 pernyataan.
   //        Kalau level itu hanya punya satu wali kelas, layar pilih wali kelas dilewati.
-  // guru : guru lain yang mengajar di level itu (guru partner, guru Qur'an, guru mapel).
-  // Pilihan "guru hebatmu" di akhir = semua walas + guru di level itu.
-  // Boleh ditambah foto: { nama: "Ustadzah Aisyah", rombel: "1A", foto: "foto/aisyah.jpg" }
+  // guru : guru lain yang mengajar di level itu (wali kelas di atas otomatis ikut).
+  //        Data dari CQlass (penugasan guru semester 1); guru tahfizh belum dimasukkan.
+  // Nama yang tampil ke murid tanpa gelar (bagian setelah koma tidak ditampilkan).
+  // Boleh ditambah foto: { nama: "Ustadzah Aisyah", rombel: "1A Banat", foto: "foto/aisyah.jpg" }
   perKelas: {
     "1": {
-      walas: [{ nama: "Walas 1A", rombel: "1A" }, { nama: "Walas 1B", rombel: "1B" }],
-      guru: ["Partner 1A", "Partner 1B", "Guru Qur'an Kelas 1", "Guru Mapel Kelas 1"],
+      walas: [
+        { nama: "Adek Afrisilia, S.Hum.", rombel: "1A Banat" },
+        { nama: "Muhammad Ilham, M.Pd.", rombel: "1A Banin" },
+        { nama: "Desyifa Fauziah, S.Kom.", rombel: "1B Banat" },
+        { nama: "Dimas Hudda Satriani, S.Pd.", rombel: "1B Banin" },
+      ],
+      guru: [
+        "Aisyah Lathifah",
+        "Baharuddin, S.Pd.",
+        "Muhamad Syifaul Wada",
+        "Nazwa Natasya Rukmana",
+        "Qeis Ann Ubaydilla",
+        "Vanessa Vivanda Pattipeilohy",
+      ],
     },
     "2": {
-      walas: [{ nama: "Walas 2A", rombel: "2A" }, { nama: "Walas 2B", rombel: "2B" }],
-      guru: ["Partner 2A", "Partner 2B", "Guru Qur'an Kelas 2", "Guru Mapel Kelas 2"],
+      walas: [
+        { nama: "Mulya Widianti, S.Hum", rombel: "2A Banat" },
+        { nama: "Hafizh Maulana S., S.Sos", rombel: "2A Banin" },
+        { nama: "Devita Irmayani, S.Pd.", rombel: "2B Banat" },
+        { nama: "M. Faris Aufarinsan, Lc", rombel: "2B Banin" },
+      ],
+      guru: [
+        "Ai Hilma Nurjamilah",
+        "Aryobimo Rayana Zidna Fann",
+        "Hasan Nurrohman",
+        "M. Dafa Yusya",
+        "Malika Luthfi Azzahra",
+        "Muna Hanifah",
+        "Naufal Fikri Mahdi",
+      ],
     },
     "3": {
-      walas: [{ nama: "Walas 3A", rombel: "3A" }, { nama: "Walas 3B", rombel: "3B" }],
-      guru: ["Partner 3A", "Partner 3B", "Guru Qur'an Kelas 3", "Guru Mapel Kelas 3"],
+      walas: [
+        { nama: "Karina Vega Irawan, S.Pd.", rombel: "3A Banat" },
+        { nama: "Yazid Abdurrohman, S.Pd.", rombel: "3A Banin" },
+        { nama: "Najwa Azka Khairani, S.Pd.", rombel: "3B Banat" },
+        { nama: "Faruq Ibrahim, S.Pd.", rombel: "3B Banin" },
+      ],
+      guru: [
+        "Agung Efendi",
+        "Ali Rahmatan Lil Alamin, S.Pd.",
+        "Aniquzzharati",
+        "Aryobimo Rayana Zidna Fann",
+        "Fika Hilman",
+        "Hasna",
+        "Riska Aiman",
+      ],
     },
     "4": {
-      walas: [{ nama: "Walas 4A", rombel: "4A" }, { nama: "Walas 4B", rombel: "4B" }],
-      guru: ["Partner 4A", "Partner 4B", "Guru Qur'an Kelas 4", "Guru Mapel Kelas 4"],
+      walas: [
+        { nama: "Dianita Priliasari, S.Pd.", rombel: "4A Banat" },
+        { nama: "M. Luthfi Taufiqurrahman, S.H", rombel: "4A Banin" },
+        { nama: "Salma Khoirunisa, S.Pd.", rombel: "4B Banat" },
+        { nama: "Arif Hidayat", rombel: "4B Banin" },
+      ],
+      guru: [
+        "Aghista Putri Amelia, S.Pd.",
+        "Agung Efendi",
+        "Aisyah Lathifah",
+        "Ali Rahmatan Lil Alamin, S.Pd.",
+        "Aniquzzharati",
+        "Aryobimo Rayana Zidna Fann",
+        "Azizah, S.Pd.",
+        "Baharuddin, S.Pd.",
+        "Dina Anis Faizah",
+        "Fatih Raihan, S.Pd.",
+        "Hasna",
+        "M. Rifqi Qowi Barru Nasution",
+        "Muhamad Azmi Mujahid Hasan",
+        "Muhamad Syifaul Wada",
+        "Nata Dian Pahira",
+        "Riska Aiman",
+        "Vanessa Vivanda Pattipeilohy",
+        "Zeni Hardiyanita, S.Pd.",
+      ],
     },
     "5": {
-      walas: [{ nama: "Walas 5A", rombel: "5A" }, { nama: "Walas 5B", rombel: "5B" }],
-      guru: ["Partner 5A", "Partner 5B", "Guru Qur'an Kelas 5", "Guru Mapel Kelas 5"],
+      walas: [
+        { nama: "Aghista Putri Amelia, S.Pd.", rombel: "5A Banat" },
+        { nama: "Ahmad Naufal Ekasukma, S.Ag.", rombel: "5A Banin" },
+        { nama: "Zeni Hardiyanita, S.Pd.", rombel: "5B Banat" },
+        { nama: "Muhammad Sa'ad Salim, S.Sos.", rombel: "5B Banin" },
+      ],
+      guru: [
+        "Azizah, S.Pd.",
+        "Dina Anis Faizah",
+        "Fatih Raihan, S.Pd.",
+        "M. Luthfi Taufiqurrahman, S.H",
+        "M. Rifqi Qowi Barru Nasution",
+        "Muhamad Azmi Mujahid Hasan",
+        "Nata Dian Pahira",
+        "Salma Khoirunisa, S.Pd.",
+      ],
     },
     "6": {
-      walas: [{ nama: "Walas 6A", rombel: "6A" }, { nama: "Walas 6B", rombel: "6B" }],
-      guru: ["Partner 6A", "Partner 6B", "Guru Qur'an Kelas 6", "Guru Mapel Kelas 6"],
+      walas: [
+        { nama: "Dila Nur Azizah, S.Pd.", rombel: "6 Banat" },
+        { nama: "Abdurrokhman, M.Pd.", rombel: "6 Banin" },
+      ],
+      guru: [
+        "Ai Hilma Nurjamilah",
+        "Hasan Nurrohman",
+        "M. Dafa Yusya",
+        "Malika Luthfi Azzahra",
+        "Muna Hanifah",
+        "Naufal Fikri Mahdi",
+        "Nazwa Natasya Rukmana",
+        "Qeis Ann Ubaydilla",
+      ],
     },
   },
+
+  // Pilihan "guru hebatmu" di akhir:
+  //   "level" = hanya guru yang mengajar di level kelas murid (bawaan)
+  //   "semua" = semua guru di semua level
+  favoritDari: "level",
 
   // --- Pilihan jawaban (wajah). Skor hanya untuk rekap, tidak tampil ke murid. ---
   jawaban: [

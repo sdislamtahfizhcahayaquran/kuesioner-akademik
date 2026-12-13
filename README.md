@@ -5,7 +5,7 @@ Sekitar 11 klik per murid.
 Semua dijawab dengan klik (tanpa mengetik), satu pertanyaan per layar, dengan tombol suara.
 
 - `index.html`, `app.js`, `style.css`: halaman yang diisi murid.
-- `config.js`: wali kelas dan guru yang mengajar di tiap level kelas (`perKelas`), pernyataan, pilihan jawaban, pesan, dan alamat Google Form. Ubah di sini saja.
+- `config.js`: wali kelas dan guru yang mengajar di tiap level kelas (`perKelas`, dari CQlass semester 1), pilihan guru favorit per level atau semua guru (`favoritDari`), pernyataan, pilihan jawaban, pesan, dan alamat Google Form. Ubah di sini saja.
 - `google-form/buat-form.gs`: skrip yang membuat Google Form dan Google Sheet penyimpan jawaban.
 - `PERTANYAAN.md`: daftar pertanyaan lengkap.
 
