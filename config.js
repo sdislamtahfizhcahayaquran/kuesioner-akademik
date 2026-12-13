@@ -90,7 +90,6 @@ window.KUESIONER_CONFIG = {
         "Aniquzzharati",
         "Aryobimo Rayana Zidna Fann",
         "Hasna",
-        "Naufal Fikri Mahdi",
         "Riska Aiman",
       ],
     },
