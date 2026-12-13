@@ -9,13 +9,25 @@ window.KUESIONER_CONFIG = {
   tahunAjaran: "2026/2027",
   semester: "Semester 1",
 
-  // --- Koneksi Supabase ---
-  // Kosongkan dua baris ini untuk "mode uji coba": jawaban hanya
+  // --- Penyimpanan jawaban: Google Form ---
+  // Biarkan formResponseUrl kosong untuk "mode uji coba": jawaban hanya
   // disimpan di perangkat ini (tidak terkirim ke mana pun).
-  // Kunci "anon/publishable" memang aman ditaruh di sini; data hanya
-  // bisa DIBACA oleh akun admin yang login di halaman hasil.html.
-  supabaseUrl: "",
-  supabaseAnonKey: "",
+  // Isi bagian ini memakai alamat dan kode "entry" dari Google Form
+  // yang dibuat oleh skrip google-form/buat-form.gs (lihat README).
+  googleForm: {
+    formResponseUrl: "", // contoh: "https://docs.google.com/forms/d/e/XXXX/formResponse"
+    entry: {
+      idPengisian: "",   // contoh: "entry.123456789"
+      tahunAjaran: "",
+      semester: "",
+      kelas: "",
+      guruFavorit: "",
+      alasanFavorit: "",
+      guruDinilai: "",
+      q1: "", q2: "", q3: "", q4: "",
+      q5: "", q6: "", q7: "", q8: "",
+    },
+  },
 
   // --- Daftar kelas ---
   daftarKelas: ["1", "2", "3", "4", "5", "6"],

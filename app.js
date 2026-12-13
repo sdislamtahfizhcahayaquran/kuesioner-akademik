@@ -1,8 +1,6 @@
-import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
-
 const C = window.KUESIONER_CONFIG;
-const modeUjiCoba = !C.supabaseUrl || !C.supabaseAnonKey;
-const supabase = modeUjiCoba ? null : createClient(C.supabaseUrl, C.supabaseAnonKey);
+const GF = C.googleForm || {};
+const modeUjiCoba = !GF.formResponseUrl;
 
 document.getElementById("judul").textContent = C.judul;
 document.getElementById("subjudul").textContent =
@@ -23,6 +21,8 @@ function mulaiBaru() {
     guru_favorit: null,
     alasan_favorit: null,
     penilaian: [], // [{ guru, q1: 4, ... }]
+    idPengisian: buatId(),
+    terkirim: 0, // jumlah penilaian yang sudah terkirim (agar tidak dobel saat kirim ulang)
   };
   guruSekarang = null;
   jawabanSekarang = {};
@@ -32,6 +32,11 @@ let guruSekarang = null;
 let jawabanSekarang = {};
 
 // ---------- alat bantu ----------
+function buatId() {
+  const acak = (crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2) + Date.now().toString(36));
+  return acak.replace(/-/g, "").slice(0, 12).toUpperCase();
+}
+
 function esc(s) {
   return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 }
@@ -218,26 +223,46 @@ function layarLagi() {
   document.getElementById("kirim").onclick = kirim;
 }
 
+// Setiap guru yang dinilai dikirim sebagai satu jawaban Google Form.
+// Guru favorit ikut di setiap baris; rekap menghitungnya sekali per ID pengisian.
+function isianForm(p) {
+  const e = GF.entry || {};
+  const isi = {
+    idPengisian: data.idPengisian,
+    tahunAjaran: C.tahunAjaran,
+    semester: C.semester,
+    kelas: data.kelas,
+    guruFavorit: data.guru_favorit,
+    alasanFavorit: data.alasan_favorit,
+    guruDinilai: p.guru,
+  };
+  for (const q of C.pertanyaan) isi[q.id] = p[q.id];
+  const body = new URLSearchParams();
+  for (const [k, v] of Object.entries(isi)) if (e[k]) body.append(e[k], v);
+  return body;
+}
+
 async function kirim() {
   const btn = document.getElementById("kirim");
   btn.disabled = true;
   btn.textContent = "Mengirim...";
-  const baris = {
-    tahun_ajaran: C.tahunAjaran,
-    semester: C.semester,
-    kelas: data.kelas,
-    guru_favorit: data.guru_favorit,
-    alasan_favorit: data.alasan_favorit,
-    penilaian: data.penilaian,
-  };
   try {
     if (modeUjiCoba) {
       const simpan = JSON.parse(localStorage.getItem("kuesioner_uji_coba") || "[]");
-      simpan.push({ ...baris, created_at: new Date().toISOString() });
+      simpan.push({
+        waktu: new Date().toISOString(), id: data.idPengisian, kelas: data.kelas,
+        guru_favorit: data.guru_favorit, alasan_favorit: data.alasan_favorit, penilaian: data.penilaian,
+      });
       localStorage.setItem("kuesioner_uji_coba", JSON.stringify(simpan));
     } else {
-      const { error } = await supabase.from("respon_kuesioner").insert(baris);
-      if (error) throw error;
+      while (data.terkirim < data.penilaian.length) {
+        await fetch(GF.formResponseUrl, {
+          method: "POST",
+          mode: "no-cors",
+          body: isianForm(data.penilaian[data.terkirim]),
+        });
+        data.terkirim++;
+      }
     }
     tampil("selesai");
   } catch (err) {

@@ -42,13 +42,15 @@ Pilihan jawaban untuk setiap pertanyaan:
 
 ## Cara membaca hasil
 
-- **Guru favorit**: jumlah suara per guru, persentase, dan alasan yang paling banyak dipilih.
+Jawaban masuk ke Google Sheet "Hasil Kuesioner Guruku". Tab rekap di Sheet itu menghitung:
+
+- **Guru favorit**: jumlah suara per guru (dihitung sekali per murid).
 - **Nilai mutu guru**: rata-rata 8 aspek diubah ke skala 0-100.
   - 85 ke atas: Sangat baik
   - 70 sampai 84: Baik
   - 55 sampai 69: Cukup
   - di bawah 55: Perlu pembinaan
-- **Aspek terendah**: aspek yang paling perlu diperbaiki untuk tiap guru.
-- Semua angka bisa disaring per kelas dan diunduh sebagai CSV (bisa dibuka di Excel).
+- **Rata-rata per aspek**: untuk melihat aspek mana yang paling perlu diperbaiki tiap guru.
 
 Pertanyaan, pilihan jawaban, dan daftar guru bisa diubah sendiri di file `config.js`.
+Kalau pertanyaan diubah, judul kolom di Google Form ikut disesuaikan.
