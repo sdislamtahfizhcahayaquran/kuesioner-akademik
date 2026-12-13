@@ -21,6 +21,7 @@ var JUDUL_KOLOM = [
   'Guru Favorit',
   'Alasan Favorit',
   'Guru Diceritakan',
+  'Peran Guru',
   'P1 Senang belajar',
   'P2 Mudah paham',
   'P3 Berani bertanya',
@@ -32,7 +33,7 @@ var JUDUL_KOLOM = [
 ];
 
 var KUNCI_CONFIG = [
-  'idPengisian', 'tahunAjaran', 'semester', 'kelas', 'guruFavorit', 'alasanFavorit', 'guruDinilai',
+  'idPengisian', 'tahunAjaran', 'semester', 'kelas', 'guruFavorit', 'alasanFavorit', 'guruDinilai', 'peranGuru',
   'p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'p7', 'pesan'
 ];
 

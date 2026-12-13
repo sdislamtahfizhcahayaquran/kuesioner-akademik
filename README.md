@@ -4,7 +4,7 @@ Kuesioner bergambar untuk murid SD Islam Tahfizh Cahaya Qur'an tentang **guru fa
 Semua dijawab dengan klik (tanpa mengetik), satu pertanyaan per layar, dengan tombol suara.
 
 - `index.html`, `app.js`, `style.css`: halaman yang diisi murid.
-- `config.js`: daftar guru (boleh dengan foto), pernyataan, pilihan jawaban, pesan, dan alamat Google Form. Ubah di sini saja.
+- `config.js`: wali kelas dan guru partner tiap kelas (`guruPerKelas`), daftar guru favorit, pernyataan, pilihan jawaban, pesan, dan alamat Google Form. Ubah di sini saja.
 - `google-form/buat-form.gs`: skrip yang membuat Google Form dan Google Sheet penyimpan jawaban.
 - `PERTANYAAN.md`: daftar pertanyaan lengkap.
 
@@ -13,8 +13,9 @@ Semua dijawab dengan klik (tanpa mengetik), satu pertanyaan per layar, dengan to
 Murid mengisi halaman Cerita Kelasku, lalu jawabannya dikirim ke Google Form.
 Google Form mencatat semuanya di Google Sheet "Hasil Cerita Kelasku", tab **Jawaban**.
 
-Setiap guru yang diceritakan menjadi satu baris. Murid yang bercerita tentang 3 guru menghasilkan 3 baris
-dengan **ID Pengisian** yang sama, jadi guru favoritnya dihitung sekali per ID.
+Setiap guru yang diceritakan menjadi satu baris, lengkap dengan kolom **Peran Guru** (wali kelas atau guru partner).
+Satu murid di kelas dengan wali kelas dan guru partner menghasilkan 2 baris dengan **ID Pengisian** yang sama,
+jadi guru favoritnya dihitung sekali per ID. Nama murid tidak dicatat.
 Jawaban disimpan sebagai angka: Iya banget 4, Iya 3, Kadang-kadang 2, Belum 1. Angka ini hanya untuk rekap dan tidak tampil ke murid.
 
 ## Menyiapkan Google Form (sekali saja)

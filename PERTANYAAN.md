@@ -6,18 +6,10 @@ Satu pertanyaan per layar, tombol besar, dan setiap layar punya tombol suara unt
 ## 1. Kamu kelas berapa?
 Tombol besar: 1, 2, 3, 4, 5, 6
 
-## 2. Siapa guru favoritmu?
-Kartu guru dengan lingkaran inisial atau foto. Klik satu.
-
-## 3. Kenapa kamu suka guru itu?
-- Cara mengajarnya seru
-- Sabar dan baik hati
-- Penjelasannya mudah dipahami
-- Suka memberi semangat
-- Sayang kepada semua murid
-
-## 4. Cerita tentang guru yang mengajarmu
-Murid memilih satu guru, lalu menjawab 7 pernyataan. Jawabannya empat wajah yang digambar:
+## 2. Cerita tentang guru di kelasmu
+Setelah memilih kelas, guru kelas itu muncul sendiri satu per satu: **wali kelas** dulu, lalu **guru partner**.
+Murid tidak perlu memilih guru. Untuk setiap guru ada layar perkenalan ("Sekarang, ceritakan tentang ..."), lalu 7 pernyataan.
+Jawabannya empat wajah yang digambar:
 **Iya, banget!** · **Iya** · **Kadang-kadang** · **Belum**
 
 1. Aku senang belajar bersama (nama guru).
@@ -28,15 +20,26 @@ Murid memilih satu guru, lalu menjawab 7 pernyataan. Jawabannya empat wajah yang
 6. Aku merasa nyaman dan aman di kelas (nama guru).
 7. Aku belajar adab yang baik dari (nama guru).
 
-## 5. Mau kirim pesan untuk (nama guru)?
+## 3. Mau kirim pesan untuk (nama guru)?
 - Terima kasih sudah mengajariku
 - Terima kasih sudah sabar
 - Aku senang belajar bersamamu
 - Semangat terus mengajar
 - (atau Lewati)
 
-## 6. Mau cerita tentang guru lain?
-**Iya, mau** kembali ke langkah 4 · **Sudah, selesai** mengirim jawaban, lalu muncul ucapan terima kasih dan konfeti.
+Langkah 2 dan 3 berulang untuk guru berikutnya di kelas itu.
+
+## 4. Terakhir! Siapa guru favoritmu di sekolah?
+Kartu guru dengan lingkaran inisial atau foto. Klik satu.
+
+## 5. Kenapa kamu suka guru itu?
+- Cara mengajarnya seru
+- Sabar dan baik hati
+- Penjelasannya mudah dipahami
+- Suka memberi semangat
+- Sayang kepada semua murid
+
+Setelah itu jawaban langsung terkirim, lalu muncul ucapan terima kasih dan konfeti.
 
 ## Cara membaca hasil
 
@@ -47,4 +50,5 @@ Jawaban masuk ke Google Sheet "Hasil Cerita Kelasku". Rekapnya dibuat tanpa peri
 - **Yang bisa ditingkatkan**: pernyataan dengan jawaban "Kadang-kadang" dan "Belum" terbanyak.
 - **Pesan untuk guru**: kumpulan pesan yang dipilih murid.
 
-Pertanyaan, pilihan jawaban, pesan, dan daftar guru bisa diubah sendiri di file `config.js`.
+Pertanyaan, pilihan jawaban, pesan, daftar guru per kelas (`guruPerKelas`), dan daftar guru favorit (`daftarGuru`) bisa diubah sendiri di file `config.js`.
+Kalau `daftarGuru` dibiarkan kosong, pilihan guru favorit diambil dari semua guru di `guruPerKelas`.

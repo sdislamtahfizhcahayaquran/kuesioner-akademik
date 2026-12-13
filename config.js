@@ -29,6 +29,7 @@ window.KUESIONER_CONFIG = {
       guruFavorit: "",
       alasanFavorit: "",
       guruDinilai: "",
+      peranGuru: "",
       p1: "", p2: "", p3: "", p4: "", p5: "", p6: "", p7: "",
       pesan: "",
     },
@@ -37,16 +38,23 @@ window.KUESIONER_CONFIG = {
   // --- Daftar kelas ---
   daftarKelas: ["1", "2", "3", "4", "5", "6"],
 
-  // --- Daftar guru ---
-  // Tulis nama seperti yang biasa dipanggil murid, misalnya "Ustadzah Aisyah".
-  // Boleh ditambah foto: { nama: "Ustadzah Aisyah", foto: "foto/aisyah.jpg" }
-  daftarGuru: [
-    "Guru A",
-    "Guru B",
-    "Guru C",
-    "Guru D",
-    "Guru E",
-  ],
+  // --- Guru yang diceritakan murid, per kelas ---
+  // Setelah murid memilih kelasnya, kuesioner langsung menampilkan guru-guru ini
+  // satu per satu (urut dari atas). Murid tidak perlu memilih guru.
+  // Boleh ditambah foto: { nama: "Ustadzah Aisyah", peran: "Wali kelas", foto: "foto/aisyah.jpg" }
+  guruPerKelas: {
+    "1": [{ nama: "Walas Kelas 1", peran: "Wali kelas" }, { nama: "Partner Kelas 1", peran: "Guru partner" }],
+    "2": [{ nama: "Walas Kelas 2", peran: "Wali kelas" }, { nama: "Partner Kelas 2", peran: "Guru partner" }],
+    "3": [{ nama: "Walas Kelas 3", peran: "Wali kelas" }, { nama: "Partner Kelas 3", peran: "Guru partner" }],
+    "4": [{ nama: "Walas Kelas 4", peran: "Wali kelas" }, { nama: "Partner Kelas 4", peran: "Guru partner" }],
+    "5": [{ nama: "Walas Kelas 5", peran: "Wali kelas" }, { nama: "Partner Kelas 5", peran: "Guru partner" }],
+    "6": [{ nama: "Walas Kelas 6", peran: "Wali kelas" }, { nama: "Partner Kelas 6", peran: "Guru partner" }],
+  },
+
+  // --- Pilihan guru favorit (di akhir kuesioner) ---
+  // Biarkan kosong [] untuk memakai semua guru di guruPerKelas.
+  // Isi kalau guru favorit boleh dipilih dari semua guru sekolah (guru Qur'an, mapel, dll.).
+  daftarGuru: [],
 
   // --- Pilihan jawaban (wajah). Skor hanya untuk rekap, tidak tampil ke murid. ---
   jawaban: [
