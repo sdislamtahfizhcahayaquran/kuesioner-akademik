@@ -80,6 +80,12 @@
     return acak.replace(/-/g, "").slice(0, 12).toUpperCase();
   }
 
+  // daftar kelas/rombel: daftarKelas, atau nama-nama kelas di guruPerKelas
+  function daftarKelas() {
+    return (C.daftarKelas && C.daftarKelas.length) ? C.daftarKelas : Object.keys(C.guruPerKelas || {});
+  }
+  function adaPesan() { return !!(C.pesanUntukGuru && C.pesanUntukGuru.length); }
+
   // guru yang diceritakan murid kelas ini (walas, guru partner, dst.)
   function guruKelas() {
     return ((C.guruPerKelas || {})[data.kelas] || []).map(keObjek);
@@ -166,7 +172,7 @@
 
   // progres di bagian cerita guru: 10% sampai 80%, dibagi rata untuk tiap guru
   function progresGuru(langkah) {
-    var n = Math.max(1, guruKelas().length), per = 70 / n, total = C.pernyataan.length + 2;
+    var n = Math.max(1, guruKelas().length), per = 70 / n, total = C.pernyataan.length + (adaPesan() ? 2 : 1);
     return Math.round(10 + per * idxGuru + per * (langkah / total));
   }
 
@@ -205,24 +211,19 @@
     setTimeout(function () { sedangPindah = false; fn(); }, 420);
   }
 
+  // layar pertama: salam sekaligus pilih kelas (hemat satu klik)
   LAYAR.sambut = function () {
     setProgres(0);
-    var t = "Assalamu'alaikum! Yuk, ceritakan tentang guru-gurumu. Tidak ada jawaban yang salah. Cukup klik gambar yang paling cocok, ya!";
+    var t = "Assalamu'alaikum! Tidak ada jawaban yang salah. Cukup klik gambar yang paling cocok, ya! Kamu kelas berapa?";
     teksBaca = t;
     layar.innerHTML = '<div class="kartu tengah">' +
       (modeUjiCoba ? '<div class="uji-coba">Mode uji coba: jawaban hanya disimpan di komputer ini.</div>' : "") +
       maskot() +
-      '<h1 class="pertanyaan" style="margin-bottom:8px">Assalamu\'alaikum!</h1>' +
-      '<p style="font-size:1.35rem;margin:0 0 6px;font-weight:700">Yuk, ceritakan tentang guru-gurumu.</p>' +
-      '<p class="kecil" style="margin-bottom:26px">Tidak ada jawaban yang salah. Cukup klik gambar yang paling cocok, ya!</p>' +
-      tombolSuara("margin:0 auto 22px") + "<br>" +
-      '<button type="button" class="besar" data-aksi="mulai">' + IKON.main + "Mulai</button></div>";
-  };
-
-  LAYAR.kelas = function () {
-    setProgres(6);
-    layar.innerHTML = '<div class="kartu">' + tombolKembali() + kepala("Kamu kelas berapa?", "Kamu kelas berapa?") +
-      '<div class="grid kelas">' + C.daftarKelas.map(function (k, i) {
+      '<h1 class="pertanyaan" style="margin-bottom:6px">Assalamu\'alaikum!</h1>' +
+      '<p class="kecil" style="margin-bottom:10px">Tidak ada jawaban yang salah. Cukup klik gambar yang paling cocok, ya!</p>' +
+      tombolSuara("margin:0 auto 16px") +
+      '<p style="font-size:1.45rem;font-weight:800;margin:0 0 14px">Kamu kelas berapa?</p>' +
+      '<div class="grid kelas">' + daftarKelas().map(function (k, i) {
         return '<button type="button" class="pilih kelas-btn' + (data.kelas === k ? " dipilih" : "") + '" style="' + warnaKartu(i) + '" data-aksi="kelas" data-nilai="' + esc(k) + '"><small>Kelas</small>' + esc(k) + "</button>";
       }).join("") + "</div></div>";
   };
@@ -249,6 +250,7 @@
     var p = C.pernyataan[nomorSoal];
     var baca = teksPolos(p.teks, g.nama) + " " + C.jawaban.map(function (j) { return j.label; }).join(", ");
     layar.innerHTML = '<div class="kartu">' + tombolKembali() +
+      '<div class="chip-guru">' + avatar(g, idxGuru + 1) + "<span><b>" + esc(g.nama) + "</b>" + (g.peran ? "<small>" + esc(g.peran) + "</small>" : "") + "</span></div>" +
       kepala(namaGuru(p.teks, g.nama), baca, "Soal " + (nomorSoal + 1) + " dari " + n) +
       '<div class="grid wajah">' + C.jawaban.map(function (j, i) {
         var w = WARNA_JAWABAN[i] || WARNA_JAWABAN[3];
@@ -299,7 +301,7 @@
   };
 
   LAYAR.kosong = function () {
-    setProgres(6);
+    setProgres(4);
     teksBaca = "Daftar guru untuk kelas ini belum diisi. Minta bantuan Ustadz atau Ustadzah, ya.";
     layar.innerHTML = '<div class="kartu tengah">' + tombolKembali() + maskot() +
       '<h1 class="pertanyaan">Daftar guru kelas ' + esc(data.kelas) + " belum diisi</h1>" +
@@ -381,7 +383,7 @@
     // setelah guru ini selesai: guru berikutnya di kelas ini, atau guru favorit
     function guruBerikutnya() {
       if (idxGuru < guruKelas().length - 1) {
-        riwayat.push({ nama: "pesan", soal: nomorSoal, guru: idxGuru });
+        riwayat.push({ nama: layarSekarang.nama, soal: nomorSoal, guru: idxGuru });
         idxGuru++; nomorSoal = 0;
         tampil("kenalan", true);
       }
@@ -390,7 +392,6 @@
 
     switch (aksi) {
       case "baca": bacakan(teksBaca); break;
-      case "mulai": tampil("kelas"); break;
       case "kembali": {
         var prev = riwayat.pop();
         if (prev) { nomorSoal = prev.soal; idxGuru = prev.guru; tampil(prev.nama, true); }
@@ -400,7 +401,11 @@
         tandai();
         if (data.kelas !== nilai) data.cerita = [];
         data.kelas = nilai; idxGuru = 0; nomorSoal = 0;
-        lanjutSetelah(function () { tampil(guruKelas().length ? "kenalan" : "kosong"); }); break;
+        lanjutSetelah(function () {
+          var n = guruKelas().length;
+          // satu guru saja (wali kelas): langsung ke pernyataan pertama
+          tampil(!n ? "kosong" : n > 1 ? "kenalan" : "soal");
+        }); break;
       case "mulaiGuru": nomorSoal = 0; tampil("soal"); break;
       case "jawab":
         tandai(); ceritaSekarang()[C.pernyataan[nomorSoal].id] = Number(nilai);
@@ -410,7 +415,8 @@
             nomorSoal++;
             tampil("soal", true);
           }
-          else tampil("pesan");
+          else if (adaPesan()) tampil("pesan");
+          else guruBerikutnya();
         });
         break;
       case "pesan":

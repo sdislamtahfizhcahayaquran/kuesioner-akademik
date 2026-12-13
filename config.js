@@ -35,26 +35,27 @@ window.KUESIONER_CONFIG = {
     },
   },
 
-  // --- Daftar kelas ---
-  daftarKelas: ["1", "2", "3", "4", "5", "6"],
-
-  // --- Guru yang diceritakan murid, per kelas ---
-  // Setelah murid memilih kelasnya, kuesioner langsung menampilkan guru-guru ini
-  // satu per satu (urut dari atas). Murid tidak perlu memilih guru.
+  // --- Wali kelas tiap kelas/rombel ---
+  // Tombol kelas di layar pertama diambil dari nama-nama di sini (boleh "4A", "4B", dst.).
+  // Setelah murid memilih kelasnya, wali kelasnya langsung muncul. Murid tidak perlu memilih guru.
   // Boleh ditambah foto: { nama: "Ustadzah Aisyah", peran: "Wali kelas", foto: "foto/aisyah.jpg" }
+  // Kalau nanti ingin guru partner ikut diceritakan, tambahkan guru kedua di kelas itu.
   guruPerKelas: {
-    "1": [{ nama: "Walas Kelas 1", peran: "Wali kelas" }, { nama: "Partner Kelas 1", peran: "Guru partner" }],
-    "2": [{ nama: "Walas Kelas 2", peran: "Wali kelas" }, { nama: "Partner Kelas 2", peran: "Guru partner" }],
-    "3": [{ nama: "Walas Kelas 3", peran: "Wali kelas" }, { nama: "Partner Kelas 3", peran: "Guru partner" }],
-    "4": [{ nama: "Walas Kelas 4", peran: "Wali kelas" }, { nama: "Partner Kelas 4", peran: "Guru partner" }],
-    "5": [{ nama: "Walas Kelas 5", peran: "Wali kelas" }, { nama: "Partner Kelas 5", peran: "Guru partner" }],
-    "6": [{ nama: "Walas Kelas 6", peran: "Wali kelas" }, { nama: "Partner Kelas 6", peran: "Guru partner" }],
+    "1": [{ nama: "Walas Kelas 1", peran: "Wali kelas" }],
+    "2": [{ nama: "Walas Kelas 2", peran: "Wali kelas" }],
+    "3": [{ nama: "Walas Kelas 3", peran: "Wali kelas" }],
+    "4": [{ nama: "Walas Kelas 4", peran: "Wali kelas" }],
+    "5": [{ nama: "Walas Kelas 5", peran: "Wali kelas" }],
+    "6": [{ nama: "Walas Kelas 6", peran: "Wali kelas" }],
   },
 
   // --- Pilihan guru favorit (di akhir kuesioner) ---
-  // Biarkan kosong [] untuk memakai semua guru di guruPerKelas.
-  // Isi kalau guru favorit boleh dipilih dari semua guru sekolah (guru Qur'an, mapel, dll.).
-  daftarGuru: [],
+  // Semua guru sekolah: wali kelas, guru partner, guru Qur'an, guru mapel.
+  // Kalau dikosongkan [], yang muncul hanya guru di guruPerKelas.
+  daftarGuru: [
+    "Walas Kelas 1", "Walas Kelas 2", "Walas Kelas 3", "Walas Kelas 4", "Walas Kelas 5", "Walas Kelas 6",
+    "Guru Partner A", "Guru Partner B", "Guru Qur'an A", "Guru Qur'an B", "Guru Mapel A", "Guru Mapel B",
+  ],
 
   // --- Pilihan jawaban (wajah). Skor hanya untuk rekap, tidak tampil ke murid. ---
   jawaban: [
@@ -85,11 +86,9 @@ window.KUESIONER_CONFIG = {
     { teks: "Sayang kepada semua murid", ikon: "tangan" },
   ],
 
-  // --- Pesan untuk guru (dipilih, tidak diketik). Murid boleh melewati. ---
-  pesanUntukGuru: [
-    "Terima kasih sudah mengajariku",
-    "Terima kasih sudah sabar",
-    "Aku senang belajar bersamamu",
-    "Semangat terus mengajar",
-  ],
+  // --- Pesan untuk guru (satu klik tambahan per guru) ---
+  // Sengaja dikosongkan supaya pengisian cepat. Untuk memunculkan lagi, isi misalnya:
+  // ["Terima kasih sudah mengajariku", "Terima kasih sudah sabar",
+  //  "Aku senang belajar bersamamu", "Semangat terus mengajar"]
+  pesanUntukGuru: [],
 };

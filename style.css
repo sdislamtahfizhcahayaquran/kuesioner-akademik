@@ -158,3 +158,11 @@ body {
   .grid.wajah { grid-template-columns: repeat(2, 1fr); }
   .logo span { display: none; }
 }
+
+/* kartu kecil nama guru di atas setiap pernyataan */
+.chip-guru { display: inline-flex; align-items: center; gap: 10px; background: #fff7fb; border: 2px dashed #ffc2da; border-radius: 999px; padding: 6px 16px 6px 6px; margin: 0 0 14px; }
+.chip-guru .avatar { width: 46px; height: 46px; font-size: 1.1rem; margin: 0; }
+.chip-guru span { display: flex; flex-direction: column; line-height: 1.15; text-align: left; }
+.chip-guru b { font-size: 1.1rem; }
+.chip-guru small { font-size: .9rem; color: var(--teks-pudar); font-weight: 700; }
+.kartu .kembali + .chip-guru { margin-top: 4px; }
