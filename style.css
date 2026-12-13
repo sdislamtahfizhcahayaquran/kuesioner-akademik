@@ -182,3 +182,6 @@ body {
 .grid.guru.banyak .avatar.ada-foto { width: 92px; height: 92px; border-radius: 22px; }
 .chip-guru .avatar.ada-foto { width: 54px; height: 54px; border-radius: 50%; padding: 2px; }
 .chip-guru .avatar.ada-foto img { object-fit: cover; object-position: 50% 0; }
+
+/* kartu kelas di layar "Ketuk kartu kelasmu": nama kelas paling besar */
+.pilih .rombel-besar { font-size: 1.5rem; font-weight: 800; line-height: 1.1; }
