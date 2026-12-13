@@ -29,33 +29,45 @@ window.KUESIONER_CONFIG = {
       guruFavorit: "",
       alasanFavorit: "",
       guruDinilai: "",
-      peranGuru: "",
+      rombel: "",
       p1: "", p2: "", p3: "", p4: "", p5: "", p6: "", p7: "",
       pesan: "",
     },
   },
 
-  // --- Wali kelas tiap kelas/rombel ---
-  // Tombol kelas di layar pertama diambil dari nama-nama di sini (boleh "4A", "4B", dst.).
-  // Setelah murid memilih kelasnya, wali kelasnya langsung muncul. Murid tidak perlu memilih guru.
-  // Boleh ditambah foto: { nama: "Ustadzah Aisyah", peran: "Wali kelas", foto: "foto/aisyah.jpg" }
-  // Kalau nanti ingin guru partner ikut diceritakan, tambahkan guru kedua di kelas itu.
-  guruPerKelas: {
-    "1": [{ nama: "Walas Kelas 1", peran: "Wali kelas" }],
-    "2": [{ nama: "Walas Kelas 2", peran: "Wali kelas" }],
-    "3": [{ nama: "Walas Kelas 3", peran: "Wali kelas" }],
-    "4": [{ nama: "Walas Kelas 4", peran: "Wali kelas" }],
-    "5": [{ nama: "Walas Kelas 5", peran: "Wali kelas" }],
-    "6": [{ nama: "Walas Kelas 6", peran: "Wali kelas" }],
+  // --- Guru per level kelas ---
+  // Layar pertama: murid memilih kelas (tombolnya dari kunci "1" sampai "6" di bawah).
+  // walas: wali kelas di level itu. Murid memilih wali kelasnya sendiri, lalu menjawab 7 pernyataan.
+  //        Kalau level itu hanya punya satu wali kelas, layar pilih wali kelas dilewati.
+  // guru : guru lain yang mengajar di level itu (guru partner, guru Qur'an, guru mapel).
+  // Pilihan "guru hebatmu" di akhir = semua walas + guru di level itu.
+  // Boleh ditambah foto: { nama: "Ustadzah Aisyah", rombel: "1A", foto: "foto/aisyah.jpg" }
+  perKelas: {
+    "1": {
+      walas: [{ nama: "Walas 1A", rombel: "1A" }, { nama: "Walas 1B", rombel: "1B" }],
+      guru: ["Partner 1A", "Partner 1B", "Guru Qur'an Kelas 1", "Guru Mapel Kelas 1"],
+    },
+    "2": {
+      walas: [{ nama: "Walas 2A", rombel: "2A" }, { nama: "Walas 2B", rombel: "2B" }],
+      guru: ["Partner 2A", "Partner 2B", "Guru Qur'an Kelas 2", "Guru Mapel Kelas 2"],
+    },
+    "3": {
+      walas: [{ nama: "Walas 3A", rombel: "3A" }, { nama: "Walas 3B", rombel: "3B" }],
+      guru: ["Partner 3A", "Partner 3B", "Guru Qur'an Kelas 3", "Guru Mapel Kelas 3"],
+    },
+    "4": {
+      walas: [{ nama: "Walas 4A", rombel: "4A" }, { nama: "Walas 4B", rombel: "4B" }],
+      guru: ["Partner 4A", "Partner 4B", "Guru Qur'an Kelas 4", "Guru Mapel Kelas 4"],
+    },
+    "5": {
+      walas: [{ nama: "Walas 5A", rombel: "5A" }, { nama: "Walas 5B", rombel: "5B" }],
+      guru: ["Partner 5A", "Partner 5B", "Guru Qur'an Kelas 5", "Guru Mapel Kelas 5"],
+    },
+    "6": {
+      walas: [{ nama: "Walas 6A", rombel: "6A" }, { nama: "Walas 6B", rombel: "6B" }],
+      guru: ["Partner 6A", "Partner 6B", "Guru Qur'an Kelas 6", "Guru Mapel Kelas 6"],
+    },
   },
-
-  // --- Pilihan guru favorit (di akhir kuesioner) ---
-  // Semua guru sekolah: wali kelas, guru partner, guru Qur'an, guru mapel.
-  // Kalau dikosongkan [], yang muncul hanya guru di guruPerKelas.
-  daftarGuru: [
-    "Walas Kelas 1", "Walas Kelas 2", "Walas Kelas 3", "Walas Kelas 4", "Walas Kelas 5", "Walas Kelas 6",
-    "Guru Partner A", "Guru Partner B", "Guru Qur'an A", "Guru Qur'an B", "Guru Mapel A", "Guru Mapel B",
-  ],
 
   // --- Pilihan jawaban (wajah). Skor hanya untuk rekap, tidak tampil ke murid. ---
   jawaban: [

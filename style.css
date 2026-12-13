@@ -166,3 +166,6 @@ body {
 .chip-guru b { font-size: 1.1rem; }
 .chip-guru small { font-size: .9rem; color: var(--teks-pudar); font-weight: 700; }
 .kartu .kembali + .chip-guru { margin-top: 4px; }
+
+/* label rombel di kartu wali kelas */
+.pilih .rombel { font-size: .95rem; color: var(--teks-pudar); font-weight: 700; margin-top: -4px; }

@@ -72,7 +72,6 @@
 
   // ================= DATA =================
   function keObjek(g) { return typeof g === "string" ? { nama: g } : g; }
-  var daftarGuru = (C.daftarGuru || []).map(keObjek);
   var data, nomorSoal, idxGuru, sedangPindah = false, riwayat = [];
 
   function buatId() {
@@ -80,30 +79,26 @@
     return acak.replace(/-/g, "").slice(0, 12).toUpperCase();
   }
 
-  // daftar kelas/rombel: daftarKelas, atau nama-nama kelas di guruPerKelas
-  function daftarKelas() {
-    return (C.daftarKelas && C.daftarKelas.length) ? C.daftarKelas : Object.keys(C.guruPerKelas || {});
-  }
+  // daftar level kelas: kunci-kunci di perKelas ("1".."6")
+  function daftarKelas() { return Object.keys(C.perKelas || {}); }
+  function infoKelas() { return (C.perKelas || {})[data.kelas] || {}; }
+  function walasKelas() { return (infoKelas().walas || []).map(keObjek); }
   function adaPesan() { return !!(C.pesanUntukGuru && C.pesanUntukGuru.length); }
 
-  // guru yang diceritakan murid kelas ini (walas, guru partner, dst.)
-  function guruKelas() {
-    return ((C.guruPerKelas || {})[data.kelas] || []).map(keObjek);
-  }
-  // pilihan guru favorit: daftarGuru, atau semua guru di guruPerKelas kalau daftarGuru kosong
+  // guru yang diceritakan: wali kelas yang dipilih murid
+  function guruKelas() { return data.walas ? [data.walas] : []; }
+
+  // pilihan guru favorit: semua wali kelas dan guru yang mengajar di level ini
   function pilihanFavorit() {
-    if (daftarGuru.length) return daftarGuru;
     var nama = [], hasil = [];
-    Object.keys(C.guruPerKelas || {}).forEach(function (k) {
-      C.guruPerKelas[k].map(keObjek).forEach(function (g) {
-        if (nama.indexOf(g.nama) < 0) { nama.push(g.nama); hasil.push(g); }
-      });
+    walasKelas().concat((infoKelas().guru || []).map(keObjek)).forEach(function (g) {
+      if (nama.indexOf(g.nama) < 0) { nama.push(g.nama); hasil.push(g); }
     });
     return hasil;
   }
 
   function mulaiBaru() {
-    data = { id: buatId(), kelas: null, favorit: null, alasan: null, cerita: [], terkirim: 0 };
+    data = { id: buatId(), kelas: null, walas: null, favorit: null, alasan: null, cerita: [], terkirim: 0 };
     nomorSoal = 0; idxGuru = 0; riwayat = []; layarSekarang = null;
     tampil("sambut");
   }
@@ -185,7 +180,7 @@
   function ceritaSekarang() {
     var g = guruSekarang();
     if (!data.cerita[idxGuru] || data.cerita[idxGuru].guru !== g.nama) {
-      data.cerita[idxGuru] = { guru: g.nama, peran: g.peran || "", pesan: "" };
+      data.cerita[idxGuru] = { guru: g.nama, rombel: g.rombel || "", pesan: "" };
     }
     return data.cerita[idxGuru];
   }
@@ -228,6 +223,16 @@
       }).join("") + "</div></div>";
   };
 
+  LAYAR.walas = function () {
+    setProgres(6);
+    var t = "Siapa wali kelasmu?";
+    layar.innerHTML = '<div class="kartu">' + tombolKembali() + kepala(esc(t), t + " Klik satu.", "Klik satu.") +
+      '<div class="grid guru">' + walasKelas().map(function (g, i) {
+        return '<button type="button" class="pilih' + (data.walas && data.walas.nama === g.nama ? " dipilih" : "") + '" style="' + warnaKartu(i) + '" data-aksi="walas" data-nilai="' + i + '">' +
+          avatar(g, i) + "<span>" + esc(g.nama) + "</span>" + (g.rombel ? '<small class="rombel">Kelas ' + esc(g.rombel) + "</small>" : "") + "</button>";
+      }).join("") + "</div></div>";
+  };
+
   // layar pembuka sebelum bercerita tentang satu guru
   LAYAR.kenalan = function () {
     setProgres(progresGuru(0));
@@ -250,7 +255,7 @@
     var p = C.pernyataan[nomorSoal];
     var baca = teksPolos(p.teks, g.nama) + " " + C.jawaban.map(function (j) { return j.label; }).join(", ");
     layar.innerHTML = '<div class="kartu">' + tombolKembali() +
-      '<div class="chip-guru">' + avatar(g, idxGuru + 1) + "<span><b>" + esc(g.nama) + "</b>" + (g.peran ? "<small>" + esc(g.peran) + "</small>" : "") + "</span></div>" +
+      '<div class="chip-guru">' + avatar(g, idxGuru + 1) + "<span><b>" + esc(g.nama) + "</b>" + "<small>" + esc(g.rombel ? "Wali kelas " + g.rombel : (g.peran || "Wali kelas")) + "</small>" + "</span></div>" +
       kepala(namaGuru(p.teks, g.nama), baca, "Soal " + (nomorSoal + 1) + " dari " + n) +
       '<div class="grid wajah">' + C.jawaban.map(function (j, i) {
         var w = WARNA_JAWABAN[i] || WARNA_JAWABAN[3];
@@ -274,9 +279,10 @@
 
   LAYAR.favorit = function () {
     setProgres(85);
-    var t = "Terakhir! Siapa guru favoritmu di sekolah?";
+    var t = "Terakhir! Pilih guru hebatmu!";
+    var k = "Siapa guru favoritmu di kelas " + data.kelas + "?";
     layar.innerHTML = '<div class="kartu">' + tombolKembali() +
-      kepala(esc(t), t + " Klik satu guru.", "Klik satu guru.") +
+      kepala(esc(t), t + " " + k, k) +
       '<div class="grid guru">' + pilihanFavorit().map(function (g, i) {
         return '<button type="button" class="pilih' + (data.favorit === g.nama ? " dipilih" : "") + '" style="' + warnaKartu(i) + '" data-aksi="favorit" data-nilai="' + esc(g.nama) + '">' + avatar(g, i) + "<span>" + esc(g.nama) + "</span></button>";
       }).join("") + "</div></div>";
@@ -304,7 +310,7 @@
     setProgres(4);
     teksBaca = "Daftar guru untuk kelas ini belum diisi. Minta bantuan Ustadz atau Ustadzah, ya.";
     layar.innerHTML = '<div class="kartu tengah">' + tombolKembali() + maskot() +
-      '<h1 class="pertanyaan">Daftar guru kelas ' + esc(data.kelas) + " belum diisi</h1>" +
+      '<h1 class="pertanyaan">Daftar wali kelas ' + esc(data.kelas) + " belum diisi</h1>" +
       '<p class="kecil">Minta bantuan Ustadz/Ustadzah, ya.</p></div>';
   };
 
@@ -339,7 +345,7 @@
     var e = GF.entry || {};
     var isi = {
       idPengisian: data.id, tahunAjaran: C.tahunAjaran, semester: C.semester, kelas: data.kelas,
-      guruFavorit: data.favorit, alasanFavorit: data.alasan, guruDinilai: c.guru, peranGuru: c.peran || "", pesan: c.pesan || "",
+      guruFavorit: data.favorit, alasanFavorit: data.alasan, guruDinilai: c.guru, rombel: c.rombel || "", pesan: c.pesan || "",
     };
     C.pernyataan.forEach(function (p) { isi[p.id] = c[p.id]; });
     var body = new URLSearchParams();
@@ -399,13 +405,21 @@
       }
       case "kelas":
         tandai();
-        if (data.kelas !== nilai) data.cerita = [];
+        if (data.kelas !== nilai) { data.cerita = []; data.walas = null; data.favorit = null; data.alasan = null; }
         data.kelas = nilai; idxGuru = 0; nomorSoal = 0;
         lanjutSetelah(function () {
-          var n = guruKelas().length;
-          // satu guru saja (wali kelas): langsung ke pernyataan pertama
-          tampil(!n ? "kosong" : n > 1 ? "kenalan" : "soal");
+          var w = walasKelas();
+          if (!w.length) tampil("kosong");
+          else if (w.length > 1) tampil("walas");
+          else { data.walas = w[0]; tampil("soal"); } // hanya satu wali kelas: langsung ke pernyataan
         }); break;
+      case "walas": {
+        tandai();
+        var dipilih = walasKelas()[Number(nilai)];
+        if (!data.walas || data.walas.nama !== dipilih.nama) data.cerita = [];
+        data.walas = dipilih; idxGuru = 0; nomorSoal = 0;
+        lanjutSetelah(function () { tampil("soal"); }); break;
+      }
       case "mulaiGuru": nomorSoal = 0; tampil("soal"); break;
       case "jawab":
         tandai(); ceritaSekarang()[C.pernyataan[nomorSoal].id] = Number(nilai);

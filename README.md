@@ -1,11 +1,11 @@
 # Cerita Kelasku
 
 Kuesioner bergambar untuk murid SD Islam Tahfizh Cahaya Qur'an tentang **rasa nyaman belajar bersama wali kelas** dan **guru favorit**.
-Sekitar 10 klik per murid.
+Sekitar 11 klik per murid.
 Semua dijawab dengan klik (tanpa mengetik), satu pertanyaan per layar, dengan tombol suara.
 
 - `index.html`, `app.js`, `style.css`: halaman yang diisi murid.
-- `config.js`: wali kelas tiap rombel (`guruPerKelas`), daftar semua guru untuk pilihan favorit (`daftarGuru`), pernyataan, pilihan jawaban, pesan, dan alamat Google Form. Ubah di sini saja.
+- `config.js`: wali kelas dan guru yang mengajar di tiap level kelas (`perKelas`), pernyataan, pilihan jawaban, pesan, dan alamat Google Form. Ubah di sini saja.
 - `google-form/buat-form.gs`: skrip yang membuat Google Form dan Google Sheet penyimpan jawaban.
 - `PERTANYAAN.md`: daftar pertanyaan lengkap.
 
@@ -14,8 +14,7 @@ Semua dijawab dengan klik (tanpa mengetik), satu pertanyaan per layar, dengan to
 Murid mengisi halaman Cerita Kelasku, lalu jawabannya dikirim ke Google Form.
 Google Form mencatat semuanya di Google Sheet "Hasil Cerita Kelasku", tab **Jawaban**.
 
-Satu murid menjadi satu baris: kelas, wali kelas yang diceritakan, 7 jawaban, guru favorit, dan alasannya. Nama murid tidak dicatat.
-(Kalau nanti satu rombel diberi lebih dari satu guru, setiap guru menjadi satu baris dengan **ID Pengisian** yang sama.)
+Satu murid menjadi satu baris: kelas, wali kelas yang dipilih, rombelnya, 7 jawaban, guru favorit, dan alasannya. Nama murid tidak dicatat.
 Jawaban disimpan sebagai angka: Iya banget 4, Iya 3, Kadang-kadang 2, Belum 1. Angka ini hanya untuk rekap dan tidak tampil ke murid.
 
 ## Menyiapkan Google Form (sekali saja)
