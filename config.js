@@ -169,7 +169,7 @@ window.KUESIONER_CONFIG = {
     "Ai Hilma Nurjamilah": { panggilan: "Ustz. Ai Hilma", foto: "avatar/ai-hilma-nurjamilah.webp", kepala: "avatar/ai-hilma-nurjamilah-kepala.webp" },
     "Aisyah Lathifah": { panggilan: "Ustz. Aisyah", foto: "avatar/aisyah-lathifah.webp", kepala: "avatar/aisyah-lathifah-kepala.webp" },
     "Ali Rahmatan Lil Alamin, S.Pd.": { panggilan: "Ust. Ali Rahmatan", foto: "avatar/ali-rahmatan-lil-alamin.webp", kepala: "avatar/ali-rahmatan-lil-alamin-kepala.webp" },
-    "Aniquzzharati": { panggilan: "Ustz. Aniiquzzahrati", foto: "avatar/aniquzzharati.webp", kepala: "avatar/aniquzzharati-kepala.webp" },
+    "Aniquzzharati": { panggilan: "Ustzh. Aniq", foto: "avatar/aniquzzharati.webp", kepala: "avatar/aniquzzharati-kepala.webp" },
     "Arif Hidayat": { panggilan: "Ust. Arif", foto: "avatar/arif-hidayat.webp", kepala: "avatar/arif-hidayat-kepala.webp" },
     "Aryobimo Rayana Zidna Fann": { panggilan: "Ust. Aryobimo", foto: "avatar/aryobimo-rayana-zidna-fann.webp", kepala: "avatar/aryobimo-rayana-zidna-fann-kepala.webp" },
     "Azizah, S.Pd.": { panggilan: "Ustz. Azizah", foto: "avatar/azizah.webp", kepala: "avatar/azizah-kepala.webp" },
