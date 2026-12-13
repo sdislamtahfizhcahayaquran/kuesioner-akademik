@@ -40,7 +40,7 @@ window.KUESIONER_CONFIG = {
   // walas: wali kelas di level itu. Murid memilih wali kelasnya sendiri, lalu menjawab 7 pernyataan.
   //        Kalau level itu hanya punya satu wali kelas, layar pilih wali kelas dilewati.
   // guru : guru lain yang mengajar di level itu (wali kelas di atas otomatis ikut).
-  //        Data dari CQlass (penugasan guru semester 1); guru tahfizh belum dimasukkan.
+  //        Data dari CQlass (penugasan guru semester 1, hanya guru berstatus AKTIF), termasuk guru tahfizh.
   // Nama yang tampil ke murid tanpa gelar (bagian setelah koma tidak ditampilkan).
   // Boleh ditambah foto: { nama: "Ustadzah Aisyah", rombel: "1A Banat", foto: "foto/aisyah.jpg" }
   perKelas: {
@@ -89,7 +89,6 @@ window.KUESIONER_CONFIG = {
         "Ali Rahmatan Lil Alamin, S.Pd.",
         "Aniquzzharati",
         "Aryobimo Rayana Zidna Fann",
-        "Fika Hilman",
         "Hasna",
         "Riska Aiman",
       ],
