@@ -1,56 +1,50 @@
-# Daftar Pertanyaan Kuesioner Guruku
+# Daftar Pertanyaan "Cerita Kelasku"
 
-Untuk murid SD Islam Tahfizh Cahaya Qur'an. Semua pertanyaan pilihan ganda, tanpa menulis nama.
-Setiap pertanyaan punya tombol suara, jadi murid kelas bawah bisa mendengarkan pertanyaannya.
+Untuk murid SD Islam Tahfizh Cahaya Qur'an. Semua dijawab dengan klik, tanpa mengetik dan tanpa menulis nama.
+Satu pertanyaan per layar, tombol besar, dan setiap layar punya tombol suara untuk mendengarkan pertanyaannya.
 
-## Langkah 1. Identitas
+## 1. Kamu kelas berapa?
+Tombol besar: 1, 2, 3, 4, 5, 6
 
-**Kamu kelas berapa?**
-1 / 2 / 3 / 4 / 5 / 6
+## 2. Siapa guru favoritmu?
+Kartu guru dengan lingkaran inisial atau foto. Klik satu.
 
-## Langkah 2. Guru favorit
-
-**1. Siapa guru favoritmu?**
-(pilih satu nama dari daftar guru)
-
-**2. Kenapa kamu suka guru itu?**
+## 3. Kenapa kamu suka guru itu?
 - Cara mengajarnya seru
 - Sabar dan baik hati
 - Penjelasannya mudah dipahami
-- Suka memberi semangat dan pujian
-- Adil kepada semua murid
-- Alasan lain
+- Suka memberi semangat
+- Sayang kepada semua murid
 
-## Langkah 3. Menilai mutu guru
+## 4. Cerita tentang guru yang mengajarmu
+Murid memilih satu guru, lalu menjawab 7 pernyataan. Jawabannya empat wajah yang digambar:
+**Iya, banget!** · **Iya** · **Kadang-kadang** · **Belum**
 
-Murid memilih guru yang mengajarnya, lalu menjawab 8 pertanyaan di bawah ini.
-Setelah selesai, murid boleh menilai guru lain (sebanyak yang dia mau, minimal satu guru).
+1. Aku senang belajar bersama (nama guru).
+2. Aku mudah paham kalau (nama guru) menjelaskan.
+3. Aku berani bertanya kepada (nama guru).
+4. Aku merasa dibantu (nama guru) saat aku belum bisa.
+5. Aku jadi semangat belajar di kelas (nama guru).
+6. Aku merasa nyaman dan aman di kelas (nama guru).
+7. Aku belajar adab yang baik dari (nama guru).
 
-Pilihan jawaban untuk setiap pertanyaan:
-**Selalu** (skor 4) · **Sering** (3) · **Kadang-kadang** (2) · **Tidak pernah** (1)
+## 5. Mau kirim pesan untuk (nama guru)?
+- Terima kasih sudah mengajariku
+- Terima kasih sudah sabar
+- Aku senang belajar bersamamu
+- Semangat terus mengajar
+- (atau Lewati)
 
-| No | Pertanyaan | Aspek yang diukur |
-|----|------------|-------------------|
-| 1 | Guru datang ke kelas tepat waktu. | Tepat waktu |
-| 2 | Guru menjelaskan pelajaran dengan jelas, aku mudah paham. | Penjelasan jelas |
-| 3 | Guru sabar saat aku belum bisa. | Sabar |
-| 4 | Guru berbicara dengan lembut dan sopan. | Lembut dan sopan |
-| 5 | Guru adil kepada semua murid. | Adil |
-| 6 | Belajar bersama guru ini menyenangkan. | Menyenangkan |
-| 7 | Guru memberi contoh adab yang baik. | Teladan adab |
-| 8 | Guru memberi semangat dan pujian saat aku berusaha. | Memberi semangat |
+## 6. Mau cerita tentang guru lain?
+**Iya, mau** kembali ke langkah 4 · **Sudah, selesai** mengirim jawaban, lalu muncul ucapan terima kasih dan konfeti.
 
 ## Cara membaca hasil
 
-Jawaban masuk ke Google Sheet "Hasil Kuesioner Guruku". Tab rekap di Sheet itu menghitung:
+Jawaban masuk ke Google Sheet "Hasil Cerita Kelasku". Rekapnya dibuat tanpa peringkat dan tanpa skor angka:
 
-- **Guru favorit**: jumlah suara per guru (dihitung sekali per murid).
-- **Nilai mutu guru**: rata-rata 8 aspek diubah ke skala 0-100.
-  - 85 ke atas: Sangat baik
-  - 70 sampai 84: Baik
-  - 55 sampai 69: Cukup
-  - di bawah 55: Perlu pembinaan
-- **Rata-rata per aspek**: untuk melihat aspek mana yang paling perlu diperbaiki tiap guru.
+- **Guru favorit**: jumlah murid yang memilih tiap guru dan alasannya.
+- **Yang paling disukai murid**: pernyataan dengan jawaban "Iya, banget!" dan "Iya" terbanyak untuk tiap guru.
+- **Yang bisa ditingkatkan**: pernyataan dengan jawaban "Kadang-kadang" dan "Belum" terbanyak.
+- **Pesan untuk guru**: kumpulan pesan yang dipilih murid.
 
-Pertanyaan, pilihan jawaban, dan daftar guru bisa diubah sendiri di file `config.js`.
-Kalau pertanyaan diubah, judul kolom di Google Form ikut disesuaikan.
+Pertanyaan, pilihan jawaban, pesan, dan daftar guru bisa diubah sendiri di file `config.js`.

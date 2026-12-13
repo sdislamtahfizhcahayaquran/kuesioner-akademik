@@ -1,5 +1,5 @@
 /**
- * Pembuat Google Form + Google Sheet untuk Kuesioner Guruku.
+ * Pembuat Google Form + Google Sheet untuk Cerita Kelasku.
  *
  * Cara pakai (sekali saja):
  * 1. Buka https://script.google.com, klik "Proyek baru".
@@ -8,7 +8,7 @@
  *    Google akan meminta izin. Izin ini hanya untuk membuat Form dan Sheet di Drive kamu.
  * 4. Buka "Log eksekusi" di bawah. Salin LINK FORM dan LINK SHEET yang tertulis di sana.
  *
- * Form ini tidak diisi langsung oleh murid. Murid mengisi halaman kuesioner,
+ * Form ini tidak diisi langsung oleh murid. Murid mengisi halaman Cerita Kelasku,
  * lalu halaman itu yang mengirim jawabannya ke Form ini.
  * Jangan mengubah urutan atau judul pertanyaan di Form setelah dibuat.
  */
@@ -20,25 +20,25 @@ var JUDUL_KOLOM = [
   'Kelas',
   'Guru Favorit',
   'Alasan Favorit',
-  'Guru Dinilai',
-  'Q1 Tepat waktu',
-  'Q2 Penjelasan jelas',
-  'Q3 Sabar',
-  'Q4 Lembut dan sopan',
-  'Q5 Adil',
-  'Q6 Menyenangkan',
-  'Q7 Teladan adab',
-  'Q8 Memberi semangat'
+  'Guru Diceritakan',
+  'P1 Senang belajar',
+  'P2 Mudah paham',
+  'P3 Berani bertanya',
+  'P4 Merasa dibantu',
+  'P5 Jadi semangat',
+  'P6 Nyaman di kelas',
+  'P7 Belajar adab',
+  'Pesan untuk Guru'
 ];
 
 var KUNCI_CONFIG = [
   'idPengisian', 'tahunAjaran', 'semester', 'kelas', 'guruFavorit', 'alasanFavorit', 'guruDinilai',
-  'q1', 'q2', 'q3', 'q4', 'q5', 'q6', 'q7', 'q8'
+  'p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'p7', 'pesan'
 ];
 
 function buatForm() {
-  var form = FormApp.create('Kuesioner Guruku (jawaban)');
-  form.setDescription('Penyimpan jawaban Kuesioner Guruku. Murid mengisi lewat halaman kuesioner, bukan lewat Form ini. Skor: Selalu 4, Sering 3, Kadang-kadang 2, Tidak pernah 1.');
+  var form = FormApp.create('Cerita Kelasku (jawaban)');
+  form.setDescription('Penyimpan jawaban Cerita Kelasku. Murid mengisi lewat halaman Cerita Kelasku, bukan lewat Form ini. Skor jawaban: Iya banget 4, Iya 3, Kadang-kadang 2, Belum 1.');
   form.setCollectEmail(false);
   form.setLimitOneResponsePerUser(false);
   form.setAllowResponseEdits(false);
@@ -55,7 +55,7 @@ function buatForm() {
     return form.addTextItem().setTitle(judul);
   });
 
-  var ss = SpreadsheetApp.create('Hasil Kuesioner Guruku');
+  var ss = SpreadsheetApp.create('Hasil Cerita Kelasku');
   form.setDestination(FormApp.DestinationType.SPREADSHEET, ss.getId());
   SpreadsheetApp.flush();
   Utilities.sleep(2000);

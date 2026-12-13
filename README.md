@@ -1,21 +1,21 @@
-# Kuesioner Guruku
+# Cerita Kelasku
 
-Kuesioner kepuasan murid terhadap guru untuk SD Islam Tahfizh Cahaya Qur'an.
-Tujuannya mengetahui **guru favorit** murid dan **mutu guru** menurut murid.
+Kuesioner bergambar untuk murid SD Islam Tahfizh Cahaya Qur'an tentang **guru favorit** dan **rasa nyaman belajar** bersama tiap guru.
+Semua dijawab dengan klik (tanpa mengetik), satu pertanyaan per layar, dengan tombol suara.
 
-- `index.html`: halaman yang diisi murid (pilihan ganda, ada tombol suara untuk kelas bawah).
-- `config.js`: daftar guru, pertanyaan, pilihan jawaban, dan alamat Google Form. Ubah di sini saja.
+- `index.html`, `app.js`, `style.css`: halaman yang diisi murid.
+- `config.js`: daftar guru (boleh dengan foto), pernyataan, pilihan jawaban, pesan, dan alamat Google Form. Ubah di sini saja.
 - `google-form/buat-form.gs`: skrip yang membuat Google Form dan Google Sheet penyimpan jawaban.
 - `PERTANYAAN.md`: daftar pertanyaan lengkap.
 
 ## Ke mana jawaban disimpan
 
-Murid mengisi halaman kuesioner, lalu jawabannya dikirim ke Google Form.
-Google Form mencatat semuanya di Google Sheet "Hasil Kuesioner Guruku", tab **Jawaban**.
+Murid mengisi halaman Cerita Kelasku, lalu jawabannya dikirim ke Google Form.
+Google Form mencatat semuanya di Google Sheet "Hasil Cerita Kelasku", tab **Jawaban**.
 
-Setiap guru yang dinilai menjadi satu baris. Murid yang menilai 3 guru menghasilkan 3 baris
+Setiap guru yang diceritakan menjadi satu baris. Murid yang bercerita tentang 3 guru menghasilkan 3 baris
 dengan **ID Pengisian** yang sama, jadi guru favoritnya dihitung sekali per ID.
-Skor: Selalu 4, Sering 3, Kadang-kadang 2, Tidak pernah 1.
+Jawaban disimpan sebagai angka: Iya banget 4, Iya 3, Kadang-kadang 2, Belum 1. Angka ini hanya untuk rekap dan tidak tampil ke murid.
 
 ## Menyiapkan Google Form (sekali saja)
 
@@ -38,6 +38,7 @@ Alamatnya menjadi `https://sdislamtahfizhcahayaquran.github.io/kuesioner-akademi
 ## Tips pelaksanaan
 
 - Murid mengisi di lab komputer, tablet, atau HP sekolah. Setelah selesai, tekan
-  **Mulai untuk teman berikutnya** supaya perangkat siap dipakai murid lain.
+  **Untuk teman berikutnya** supaya perangkat siap dipakai murid lain.
 - Untuk kelas 1-2, guru pendamping bisa membacakan atau murid menekan tombol suara.
-- Pendamping sebaiknya bukan guru yang sedang dinilai, supaya murid berani jujur.
+- Pendamping sebaiknya bukan guru yang sedang diceritakan, supaya murid berani jujur.
+- Kalau di lab banyak komputer tanpa headset, biarkan `bacaOtomatis: false` supaya tidak ramai.

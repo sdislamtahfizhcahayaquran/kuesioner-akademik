@@ -1,19 +1,24 @@
 // ============================================================
-//  PENGATURAN KUESIONER
+//  PENGATURAN "CERITA KELASKU"
 //  File ini boleh diubah sendiri tanpa menyentuh file lain.
 // ============================================================
 
 window.KUESIONER_CONFIG = {
   namaSekolah: "SD Islam Tahfizh Cahaya Qur'an",
-  judul: "Kuesioner Guruku",
+  judul: "Cerita Kelasku",
   tahunAjaran: "2026/2027",
   semester: "Semester 1",
+
+  // Bacakan pertanyaan otomatis setiap ganti layar.
+  // Biarkan false kalau di lab banyak komputer tanpa headset (supaya tidak ramai).
+  // Tombol suara tetap ada di setiap layar.
+  bacaOtomatis: false,
 
   // --- Penyimpanan jawaban: Google Form ---
   // Biarkan formResponseUrl kosong untuk "mode uji coba": jawaban hanya
   // disimpan di perangkat ini (tidak terkirim ke mana pun).
-  // Isi bagian ini memakai alamat dan kode "entry" dari Google Form
-  // yang dibuat oleh skrip google-form/buat-form.gs (lihat README).
+  // Isi memakai alamat dan kode "entry" dari Google Form yang dibuat oleh
+  // skrip google-form/buat-form.gs (lihat README).
   googleForm: {
     formResponseUrl: "", // contoh: "https://docs.google.com/forms/d/e/XXXX/formResponse"
     entry: {
@@ -24,8 +29,8 @@ window.KUESIONER_CONFIG = {
       guruFavorit: "",
       alasanFavorit: "",
       guruDinilai: "",
-      q1: "", q2: "", q3: "", q4: "",
-      q5: "", q6: "", q7: "", q8: "",
+      p1: "", p2: "", p3: "", p4: "", p5: "", p6: "", p7: "",
+      pesan: "",
     },
   },
 
@@ -33,7 +38,8 @@ window.KUESIONER_CONFIG = {
   daftarKelas: ["1", "2", "3", "4", "5", "6"],
 
   // --- Daftar guru ---
-  // Ganti dengan nama guru yang sebenarnya. Satu nama per baris.
+  // Tulis nama seperti yang biasa dipanggil murid, misalnya "Ustadzah Aisyah".
+  // Boleh ditambah foto: { nama: "Ustadzah Aisyah", foto: "foto/aisyah.jpg" }
   daftarGuru: [
     "Guru A",
     "Guru B",
@@ -42,34 +48,40 @@ window.KUESIONER_CONFIG = {
     "Guru E",
   ],
 
-  // --- Pilihan jawaban untuk penilaian guru (skor 4 sampai 1) ---
-  skala: [
-    { label: "Selalu", skor: 4 },
-    { label: "Sering", skor: 3 },
+  // --- Pilihan jawaban (wajah). Skor hanya untuk rekap, tidak tampil ke murid. ---
+  jawaban: [
+    { label: "Iya, banget!", skor: 4 },
+    { label: "Iya", skor: 3 },
     { label: "Kadang-kadang", skor: 2 },
-    { label: "Tidak pernah", skor: 1 },
+    { label: "Belum", skor: 1 },
   ],
 
-  // --- Pertanyaan mutu guru (dijawab untuk setiap guru yang dinilai) ---
-  // "aspek" adalah nama singkat yang tampil di halaman hasil.
-  pertanyaan: [
-    { id: "q1", aspek: "Tepat waktu", teks: "Guru datang ke kelas tepat waktu." },
-    { id: "q2", aspek: "Penjelasan jelas", teks: "Guru menjelaskan pelajaran dengan jelas, aku mudah paham." },
-    { id: "q3", aspek: "Sabar", teks: "Guru sabar saat aku belum bisa." },
-    { id: "q4", aspek: "Lembut dan sopan", teks: "Guru berbicara dengan lembut dan sopan." },
-    { id: "q5", aspek: "Adil", teks: "Guru adil kepada semua murid." },
-    { id: "q6", aspek: "Menyenangkan", teks: "Belajar bersama guru ini menyenangkan." },
-    { id: "q7", aspek: "Teladan adab", teks: "Guru memberi contoh adab yang baik." },
-    { id: "q8", aspek: "Memberi semangat", teks: "Guru memberi semangat dan pujian saat aku berusaha." },
+  // --- Pernyataan tentang perasaan murid (untuk setiap guru yang diceritakan) ---
+  // {guru} akan diganti dengan nama guru. "aspek" adalah nama singkat untuk rekap.
+  pernyataan: [
+    { id: "p1", aspek: "Senang belajar", teks: "Aku senang belajar bersama {guru}." },
+    { id: "p2", aspek: "Mudah paham", teks: "Aku mudah paham kalau {guru} menjelaskan." },
+    { id: "p3", aspek: "Berani bertanya", teks: "Aku berani bertanya kepada {guru}." },
+    { id: "p4", aspek: "Merasa dibantu", teks: "Aku merasa dibantu {guru} saat aku belum bisa." },
+    { id: "p5", aspek: "Jadi semangat", teks: "Aku jadi semangat belajar di kelas {guru}." },
+    { id: "p6", aspek: "Nyaman di kelas", teks: "Aku merasa nyaman dan aman di kelas {guru}." },
+    { id: "p7", aspek: "Belajar adab", teks: "Aku belajar adab yang baik dari {guru}." },
   ],
 
-  // --- Alasan memilih guru favorit ---
+  // --- Alasan memilih guru favorit (ikon: bintang, hati, lampu, piala, tangan) ---
   alasanFavorit: [
-    "Cara mengajarnya seru",
-    "Sabar dan baik hati",
-    "Penjelasannya mudah dipahami",
-    "Suka memberi semangat dan pujian",
-    "Adil kepada semua murid",
-    "Alasan lain",
+    { teks: "Cara mengajarnya seru", ikon: "bintang" },
+    { teks: "Sabar dan baik hati", ikon: "hati" },
+    { teks: "Penjelasannya mudah dipahami", ikon: "lampu" },
+    { teks: "Suka memberi semangat", ikon: "piala" },
+    { teks: "Sayang kepada semua murid", ikon: "tangan" },
+  ],
+
+  // --- Pesan untuk guru (dipilih, tidak diketik). Murid boleh melewati. ---
+  pesanUntukGuru: [
+    "Terima kasih sudah mengajariku",
+    "Terima kasih sudah sabar",
+    "Aku senang belajar bersamamu",
+    "Semangat terus mengajar",
   ],
 };
