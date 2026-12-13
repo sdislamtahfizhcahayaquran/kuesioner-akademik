@@ -175,3 +175,10 @@ body {
 .grid.guru.banyak .pilih { padding: 14px 8px; min-height: 0; }
 .grid.guru.banyak .avatar { width: 64px; height: 64px; font-size: 1.5rem; border-width: 4px; }
 .grid.guru.banyak .pilih span { font-size: 1rem; line-height: 1.2; }
+
+/* avatar bergambar (chibi) */
+.avatar.ada-foto { background: #fff; border-radius: 30px; width: 130px; height: 130px; padding: 4px; }
+.avatar.ada-foto img { object-fit: contain; }
+.grid.guru.banyak .avatar.ada-foto { width: 92px; height: 92px; border-radius: 22px; }
+.chip-guru .avatar.ada-foto { width: 54px; height: 54px; border-radius: 50%; padding: 2px; }
+.chip-guru .avatar.ada-foto img { object-fit: cover; object-position: 50% 0; }

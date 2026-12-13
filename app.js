@@ -71,7 +71,13 @@
   }
 
   // ================= DATA =================
-  function keObjek(g) { return typeof g === "string" ? { nama: g } : g; }
+  // profilGuru (config.js) menambahkan nama panggilan dan avatar untuk setiap nama lengkap
+  function keObjek(g) {
+    var o = typeof g === "string" ? { nama: g } : g, p = (C.profilGuru || {})[o.nama] || {}, h = {};
+    Object.keys(p).forEach(function (k) { h[k] = p[k]; });
+    Object.keys(o).forEach(function (k) { h[k] = o[k]; });
+    return h;
+  }
   var data, nomorSoal, idxGuru, sedangPindah = false, riwayat = [];
 
   function buatId() {
@@ -128,9 +134,10 @@
     return (kata[0][0] + (kata[1] ? kata[1][0] : "")).toUpperCase();
   }
 
-  function avatar(g, i, besar) {
+  function avatar(g, i, besar, kepala) {
     var gaya = besar ? "width:150px;height:150px;font-size:3.4rem;margin:0 auto 14px;" : "";
-    if (g.foto) return '<div class="avatar" style="' + gaya + '"><img src="' + esc(g.foto) + '" alt=""></div>';
+    var foto = kepala && g.kepala ? g.kepala : g.foto;
+    if (foto) return '<div class="avatar ada-foto" style="' + gaya + '"><img src="' + esc(foto) + '" alt="" loading="lazy"></div>';
     return '<div class="avatar" style="' + gaya + "background:" + WARNA_AVATAR[i % WARNA_AVATAR.length] + '">' + esc(inisial(g.nama)) + "</div>";
   }
 
@@ -181,7 +188,11 @@
   }
 
   // nama yang tampil ke murid: tanpa gelar di belakang koma ("Adek Afrisilia, S.Hum." -> "Adek Afrisilia")
-  function nm(nama) { return String(nama).split(",")[0].trim(); }
+  // kalau ada nama panggilan di profilGuru (mis. "Ms. Adek"), itu yang dipakai
+  function nm(nama) {
+    var p = (C.profilGuru || {})[nama];
+    return p && p.panggilan ? p.panggilan : String(nama).split(",")[0].trim();
+  }
   function namaGuru(teks, nama) {
     return esc(teks).replace("{guru}", '<span class="nama-guru">' + esc(nm(nama)) + "</span>");
   }
@@ -266,7 +277,7 @@
     var p = C.pernyataan[nomorSoal];
     var baca = teksPolos(p.teks, g.nama) + " " + C.jawaban.map(function (j) { return j.label; }).join(", ");
     layar.innerHTML = '<div class="kartu">' + tombolKembali() +
-      '<div class="chip-guru">' + avatar(g, idxGuru + 1) + "<span><b>" + esc(nm(g.nama)) + "</b>" + "<small>" + esc(g.rombel ? "Wali kelas " + g.rombel : (g.peran || "Wali kelas")) + "</small>" + "</span></div>" +
+      '<div class="chip-guru">' + avatar(g, idxGuru + 1, false, true) + "<span><b>" + esc(nm(g.nama)) + "</b>" + "<small>" + esc(g.rombel ? "Wali kelas " + g.rombel : (g.peran || "Wali kelas")) + "</small>" + "</span></div>" +
       kepala(namaGuru(p.teks, g.nama), baca, "Soal " + (nomorSoal + 1) + " dari " + n) +
       '<div class="grid wajah">' + C.jawaban.map(function (j, i) {
         var w = WARNA_JAWABAN[i] || WARNA_JAWABAN[3];

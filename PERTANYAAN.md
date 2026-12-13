@@ -1,6 +1,7 @@
 # Daftar Pertanyaan "Cerita Kelasku"
 
 Untuk murid SD Islam Tahfizh Cahaya Qur'an. Semua dijawab dengan klik, tanpa mengetik dan tanpa menulis nama.
+Guru tampil dengan avatar chibi dan nama panggilannya (Ms., Mr., Ust., Ustz.), sedangkan Sheet mencatat nama lengkap.
 Satu pertanyaan per layar, tombol besar, dan setiap layar punya tombol suara untuk mendengarkan pertanyaannya.
 
 Cukup sekitar **11 klik** per murid (kurang lebih 2 sampai 3 menit), supaya antrean lab cepat jalan.
@@ -26,7 +27,7 @@ Nama dan foto wali kelas tampil di atas setiap pernyataan. Ada 7 pernyataan, jaw
 
 ## 4. Terakhir! Pilih guru hebatmu!
 Kartu semua guru yang mengajar di level itu (10 sampai 22 guru, diambil dari penugasan guru di CQlass). Klik satu.
-Kalau `favoritDari` di `config.js` diganti `"semua"`, yang muncul semua guru sekolah. Guru tahfizh belum masuk daftar.
+Kalau `favoritDari` di `config.js` diganti `"semua"`, yang muncul semua guru sekolah. Guru tahfizh tiap level sudah termasuk.
 Di sini murid bebas memilih guru selain wali kelasnya.
 
 ## 5. Kenapa kamu suka guru itu?
