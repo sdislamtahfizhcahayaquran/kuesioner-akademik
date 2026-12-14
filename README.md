@@ -25,6 +25,15 @@ Jawaban disimpan sebagai angka: Iya banget 4, Iya 3, Kadang-kadang 2, Belum 1. A
 3. Di **Log eksekusi** muncul LINK FORM, LINK SHEET, dan kode `entry`.
 4. Masukkan alamat `formResponseUrl` dan kode `entry` itu ke `config.js`.
 
+## Melihat hasil
+
+Sheet "Hasil Cerita Kelasku" punya tiga tab:
+- **Dasbor**: persen jawaban tiap pernyataan, per kelas, per rombel (peta warna), alasan memilih, dan guru hebat pilihan, lengkap dengan diagram.
+- **Rekap**: rata-rata skor 1-4 per wali kelas.
+- **Jawaban**: data mentah dari Google Form. Jangan diubah urutan kolomnya.
+
+Semua angka dan diagram terisi otomatis. Urutannya mengikuti kelas dan abjad, bukan peringkat.
+
 ## Menayangkan dengan GitHub Pages
 
 Repo harus publik dulu (Settings > General > Danger Zone > Change visibility).

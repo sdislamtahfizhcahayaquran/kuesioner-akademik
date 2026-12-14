@@ -8,6 +8,9 @@
  *    Google akan meminta izin. Izin ini hanya untuk membuat Form dan Sheet di Drive kamu.
  * 4. Buka "Log eksekusi" di bawah. Salin LINK FORM dan LINK SHEET yang tertulis di sana.
  *
+ * PENTING: jangan dijalankan lagi setelah berhasil. Setiap kali dijalankan,
+ * skrip ini membuat Form dan Sheet BARU yang tidak dipakai halaman Cerita Kelasku.
+ *
  * Form ini tidak diisi langsung oleh murid. Murid mengisi halaman Cerita Kelasku,
  * lalu halaman itu yang mengirim jawabannya ke Form ini.
  * Jangan mengubah urutan atau judul pertanyaan di Form setelah dibuat.
