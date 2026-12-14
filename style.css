@@ -145,7 +145,6 @@ body {
 .chip-guru span { background: #f1edff; color: var(--ungu-tua); padding: 6px 16px; border-radius: 99px; font-weight: 700; font-size: 1.05rem; }
 
 .pesan-galat { margin-top: 18px; background: #ffe3ea; color: #b4235a; padding: 12px 18px; border-radius: 18px; font-weight: 700; text-align: center; }
-.uji-coba { background: #fff3cc; color: #8a6100; padding: 8px 16px; border-radius: 16px; font-size: .95rem; font-weight: 700; margin-bottom: 18px; text-align: center; }
 
 /* konfeti */
 .konfeti { position: fixed; inset: 0; pointer-events: none; z-index: 5; overflow: hidden; }

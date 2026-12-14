@@ -15,8 +15,8 @@ window.KUESIONER_CONFIG = {
   bacaOtomatis: false,
 
   // --- Penyimpanan jawaban: Google Form ---
-  // Biarkan formResponseUrl kosong untuk "mode uji coba": jawaban hanya
-  // disimpan di perangkat ini (tidak terkirim ke mana pun).
+  // Jawaban langsung dikirim ke Google Form. Selama formResponseUrl kosong,
+  // tombol Kirim akan menampilkan pesan "Belum terkirim".
   // Isi memakai alamat dan kode "entry" dari Google Form yang dibuat oleh
   // skrip google-form/buat-form.gs (lihat README).
   googleForm: {

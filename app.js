@@ -3,7 +3,6 @@
 
   var C = window.KUESIONER_CONFIG;
   var GF = C.googleForm || {};
-  var modeUjiCoba = !GF.formResponseUrl;
 
   // ================= GAMBAR (SVG buatan sendiri, bukan emoji) =================
   var WARNA_JAWABAN = [
@@ -234,7 +233,6 @@
     var t = "Assalamu'alaikum! Tidak ada jawaban yang salah. Cukup klik gambar yang paling cocok, ya! Kamu kelas berapa?";
     teksBaca = t;
     layar.innerHTML = '<div class="kartu tengah">' +
-      (modeUjiCoba ? '<div class="uji-coba">Mode uji coba: jawaban hanya disimpan di komputer ini.</div>' : "") +
       maskot() +
       '<h1 class="pertanyaan" style="margin-bottom:6px">Assalamu\'alaikum!</h1>' +
       '<p class="kecil" style="margin-bottom:10px">Tidak ada jawaban yang salah. Cukup klik gambar yang paling cocok, ya!</p>' +
@@ -378,19 +376,13 @@
 
   function kirim() {
     var cerita = data.cerita.slice(0, guruKelas().length);
-    var proses;
-    if (modeUjiCoba) {
-      var simpan = JSON.parse(localStorage.getItem("cerita_kelasku_uji_coba") || "[]");
-      simpan.push({ waktu: new Date().toISOString(), id: data.id, kelas: data.kelas, favorit: data.favorit, alasan: data.alasan, cerita: cerita });
-      localStorage.setItem("cerita_kelasku_uji_coba", JSON.stringify(simpan));
-      proses = new Promise(function (r) { setTimeout(r, 700); });
-    } else {
-      proses = (function berikut() {
-        if (data.terkirim >= cerita.length) return Promise.resolve();
-        return fetch(GF.formResponseUrl, { method: "POST", mode: "no-cors", body: isianForm(cerita[data.terkirim]) })
-          .then(function () { data.terkirim++; return berikut(); });
-      })();
-    }
+    var proses = !GF.formResponseUrl
+      ? Promise.reject(new Error("Alamat Google Form belum diisi di config.js"))
+      : (function berikut() {
+          if (data.terkirim >= cerita.length) return Promise.resolve();
+          return fetch(GF.formResponseUrl, { method: "POST", mode: "no-cors", body: isianForm(cerita[data.terkirim]) })
+            .then(function () { data.terkirim++; return berikut(); });
+        })();
     proses.then(function () { tampil("selesai", true); }).catch(function (err) {
       console.error(err);
       document.getElementById("galat").innerHTML =

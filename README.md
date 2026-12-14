@@ -25,11 +25,6 @@ Jawaban disimpan sebagai angka: Iya banget 4, Iya 3, Kadang-kadang 2, Belum 1. A
 3. Di **Log eksekusi** muncul LINK FORM, LINK SHEET, dan kode `entry`.
 4. Masukkan alamat `formResponseUrl` dan kode `entry` itu ke `config.js`.
 
-## Mode uji coba
-
-Selama `formResponseUrl` di `config.js` masih kosong, kuesioner tetap bisa dicoba.
-Jawaban hanya tersimpan di browser perangkat itu dan tidak terkirim ke mana pun.
-
 ## Menayangkan dengan GitHub Pages
 
 Repo harus publik dulu (Settings > General > Danger Zone > Change visibility).
