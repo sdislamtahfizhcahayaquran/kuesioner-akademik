@@ -19,6 +19,10 @@ window.KUESIONER_CONFIG = {
   // tombol Kirim akan menampilkan pesan "Belum terkirim".
   // Isi memakai alamat dan kode "entry" dari Google Form yang dibuat oleh
   // skrip google-form/buat-form.gs (lihat README).
+  // Alamat resmi untuk murid. Di alamat lain (misalnya halaman pratinjau),
+  // jawaban tidak dikirim dan muncul pesan untuk membuka alamat ini.
+  alamatResmi: "https://sdislamtahfizhcahayaquran.github.io/kuesioner-akademik/",
+
   googleForm: {
     formResponseUrl: "https://docs.google.com/forms/d/e/1FAIpQLSeFwHwVvNebwQ0MPpaxlsRH5SsmeJ2hsxqWqshNXPVk1mgaBw/formResponse",
     entry: {

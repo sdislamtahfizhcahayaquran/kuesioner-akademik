@@ -374,8 +374,19 @@
     return body;
   }
 
+  function diHalamanResmi() {
+    if (!C.alamatResmi) return true;
+    var h = location.hostname;
+    try { return h === new URL(C.alamatResmi).hostname || h === "localhost" || h === "127.0.0.1"; } catch (e) { return true; }
+  }
+
   function kirim() {
     var cerita = data.cerita.slice(0, guruKelas().length);
+    if (!diHalamanResmi()) {
+      document.getElementById("galat").innerHTML =
+        '<div class="pesan-galat">Ini halaman pratinjau, jadi jawaban tidak dikirim. Untuk murid, buka: ' + esc(C.alamatResmi) + "</div>";
+      return;
+    }
     var proses = !GF.formResponseUrl
       ? Promise.reject(new Error("Alamat Google Form belum diisi di config.js"))
       : (function berikut() {
