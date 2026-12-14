@@ -380,6 +380,48 @@
     try { return h === new URL(C.alamatResmi).hostname || h === "localhost" || h === "127.0.0.1"; } catch (e) { return true; }
   }
 
+  // Kirim satu baris ke Google Form. Coba fetch dulu (mode no-cors, jadi
+  // jawabannya tidak bisa dibaca). Kalau fetch gagal, kirim lewat formulir
+  // tersembunyi ke iframe, yang tidak terkena aturan CORS.
+  function kirimSatu(body) {
+    return fetch(GF.formResponseUrl, { method: "POST", mode: "no-cors", body: body })
+      .catch(function (err) {
+        console.warn("fetch gagal, coba lewat formulir tersembunyi", err);
+        return kirimLewatForm(body);
+      });
+  }
+
+  function kirimLewatForm(body) {
+    return new Promise(function (berhasil, gagal) {
+      var nama = "kirim_" + Date.now() + "_" + Math.floor(Math.random() * 1e6);
+      var iframe = document.createElement("iframe");
+      iframe.name = nama;
+      iframe.style.display = "none";
+      var form = document.createElement("form");
+      form.method = "POST";
+      form.action = GF.formResponseUrl;
+      form.target = nama;
+      form.style.display = "none";
+      body.forEach(function (nilai, kunci) {
+        var input = document.createElement("input");
+        input.type = "hidden"; input.name = kunci; input.value = nilai;
+        form.appendChild(input);
+      });
+      var selesai = false;
+      var waktu = setTimeout(function () {
+        if (selesai) return; selesai = true; bersihkan();
+        gagal(new Error("Google Form tidak menjawab"));
+      }, 15000);
+      function bersihkan() { setTimeout(function () { form.remove(); iframe.remove(); }, 1000); }
+      iframe.addEventListener("load", function () {
+        if (selesai) return; selesai = true; clearTimeout(waktu); bersihkan(); berhasil();
+      });
+      document.body.appendChild(iframe);
+      document.body.appendChild(form);
+      form.submit();
+    });
+  }
+
   function kirim() {
     var cerita = data.cerita.slice(0, guruKelas().length);
     if (!diHalamanResmi()) {
@@ -391,13 +433,14 @@
       ? Promise.reject(new Error("Alamat Google Form belum diisi di config.js"))
       : (function berikut() {
           if (data.terkirim >= cerita.length) return Promise.resolve();
-          return fetch(GF.formResponseUrl, { method: "POST", mode: "no-cors", body: isianForm(cerita[data.terkirim]) })
+          return kirimSatu(isianForm(cerita[data.terkirim]))
             .then(function () { data.terkirim++; return berikut(); });
         })();
     proses.then(function () { tampil("selesai", true); }).catch(function (err) {
       console.error(err);
       document.getElementById("galat").innerHTML =
-        '<div class="pesan-galat">Belum terkirim. Minta bantuan Ustadz/Ustadzah untuk cek internet.</div>' +
+        '<div class="pesan-galat">Belum terkirim. Minta bantuan Ustadz/Ustadzah untuk cek internet.' +
+        '<small style="display:block;margin-top:6px;font-weight:400;opacity:.7">' + esc(String((err && err.message) || err)) + "</small></div>" +
         '<button type="button" class="besar" data-aksi="kirimLagi" style="margin-top:20px">Kirim lagi</button>';
     });
   }
