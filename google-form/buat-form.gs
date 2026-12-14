@@ -18,9 +18,9 @@ var JUDUL_KOLOM = [
   'Tahun Ajaran',
   'Semester',
   'Kelas',
-  'Guru Favorit',
-  'Alasan Favorit',
-  'Guru Diceritakan',
+  'Guru Hebat Pilihan',
+  'Alasan Memilih',
+  'Wali Kelas Dipilih',
   'Rombel',
   'P1 Senang belajar',
   'P2 Mudah paham',
@@ -28,13 +28,12 @@ var JUDUL_KOLOM = [
   'P4 Merasa dibantu',
   'P5 Jadi semangat',
   'P6 Nyaman di kelas',
-  'P7 Belajar adab',
-  'Pesan untuk Guru'
+  'P7 Belajar adab'
 ];
 
 var KUNCI_CONFIG = [
   'idPengisian', 'tahunAjaran', 'semester', 'kelas', 'guruFavorit', 'alasanFavorit', 'guruDinilai', 'rombel',
-  'p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'p7', 'pesan'
+  'p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'p7'
 ];
 
 function buatForm() {
