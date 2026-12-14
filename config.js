@@ -20,18 +20,17 @@ window.KUESIONER_CONFIG = {
   // Isi memakai alamat dan kode "entry" dari Google Form yang dibuat oleh
   // skrip google-form/buat-form.gs (lihat README).
   googleForm: {
-    formResponseUrl: "", // contoh: "https://docs.google.com/forms/d/e/XXXX/formResponse"
+    formResponseUrl: "https://docs.google.com/forms/d/e/1FAIpQLSeFwHwVvNebwQ0MPpaxlsRH5SsmeJ2hsxqWqshNXPVk1mgaBw/formResponse",
     entry: {
-      idPengisian: "",   // contoh: "entry.123456789"
-      tahunAjaran: "",
-      semester: "",
-      kelas: "",
-      guruFavorit: "",
-      alasanFavorit: "",
-      guruDinilai: "",
-      rombel: "",
-      p1: "", p2: "", p3: "", p4: "", p5: "", p6: "", p7: "",
-      pesan: "",
+      idPengisian: "entry.1433767209",
+      tahunAjaran: "entry.1645888022",
+      semester: "entry.910577843",
+      kelas: "entry.1433356935",
+      guruFavorit: "entry.1504676116",
+      alasanFavorit: "entry.2036648075",
+      guruDinilai: "entry.2078732058",
+      rombel: "entry.862582357",
+      p1: "entry.1385833690", p2: "entry.138197270", p3: "entry.541901070", p4: "entry.1483855461", p5: "entry.1279521241", p6: "entry.1002052805", p7: "entry.1542057525",
     },
   },
 
