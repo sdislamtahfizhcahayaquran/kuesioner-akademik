@@ -72,7 +72,7 @@ function buatForm() {
   // Ambil kode "entry" tiap pertanyaan dari tautan isian otomatis.
   var resp = form.createResponse();
   items.forEach(function (it) {
-    resp.withItemResponse(it.asTextItem().createResponse('x'));
+    resp.withItemResponse(it.createResponse('x'));
   });
   var prefill = resp.toPrefilledUrl();
   var kode = prefill.match(/entry\.\d+/g) || [];
